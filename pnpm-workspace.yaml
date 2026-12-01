@@ -1,0 +1,15 @@
+# pnpm 配置（pnpm 11 把设置放在这个文件里，而不是 .npmrc）
+#
+# nodeLinker: hoisted
+#   pnpm 默认用「一个包一个软链接」的严格布局，省磁盘，
+#   但在 Windows 下偶发断链（报 Cannot find package xxx）。
+#   改成 hoisted 后与 npm 一致，包平铺在 node_modules 里，最稳。
+nodeLinker: hoisted
+
+# 允许这两个包在安装时执行构建脚本（esbuild 需要落二进制，msw 需要初始化 worker）
+allowBuilds:
+  esbuild: true
+  msw: true
+
+minimumReleaseAgeExclude:
+  - tailwind-merge@3.7.2
