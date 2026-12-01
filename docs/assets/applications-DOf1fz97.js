@@ -1,0 +1,1 @@
+import{C as s,D as t}from"./index-B1rVgTlu.js";const n={all:["applications"],list:()=>["applications","list"],stats:()=>["stats"]};function o(){return t("api/applications")}function c(a,i){return s(`api/applications/${a}`,{stage:i})}function l(){return t("api/stats")}export{n as a,l as b,o as f,c as m};
