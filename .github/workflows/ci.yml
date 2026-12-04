@@ -1,0 +1,48 @@
+name: CI
+
+# 触发时机：推送到 main，或有人提 PR，或手动点一下
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: 类型检查 + 测试 + 构建
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 把仓库代码拉到 CI 机器上
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      # 2. 装 Node（CI 机器是空白的，必须自己装）
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # 3. 装依赖（用 package-lock.json 保证版本一致）
+      - name: 安装依赖
+        run: npm ci || npm install
+
+      # 4. 类型检查（有类型错误就直接失败，不往下走）
+      - name: TypeScript 类型检查
+        run: npx tsc --noEmit
+
+      # 5. 跑单元测试 + 接口测试（35 条）
+      - name: 单元测试与接口测试
+        run: npm test
+
+      # 6. 构建（确认生产包能打出来）
+      - name: 构建
+        run: npm run build
+
+      # 7. 把构建产物上传，方便在 Actions 页面下载查看
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
